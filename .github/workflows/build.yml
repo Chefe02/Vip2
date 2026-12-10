@@ -19,6 +19,16 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
+      - name: Organize Project Structure
+        run: |
+          mkdir -p gradle/wrapper
+          [ -f gradle-wrapper.jar ] && mv gradle-wrapper.jar gradle/wrapper/
+          [ -f gradle-wrapper.properties ] && mv gradle-wrapper.properties gradle/wrapper/
+          
+          mkdir -p app/src/main/java/com/vip2
+          [ -f AndroidManifest.xml ] && mv AndroidManifest.xml app/src/main/
+          mv *.kt app/src/main/java/com/vip2/ 2>/dev/null || true
+
       - name: Build Debug APK
         run: |
           chmod +x ./gradlew
